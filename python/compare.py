@@ -33,7 +33,7 @@ def NormalizeRepeatedFields(protobuf_message):
     protobuf_message, modified in place.
   """
   for desc, values in protobuf_message.ListFields():
-    if desc.label is descriptor.FieldDescriptor.LABEL_REPEATED:
+    if desc.is_repeated:
       # Sort then de-dup
       values.sort()
       # De-dupe in place. Can't use set, etc. because messages aren't
